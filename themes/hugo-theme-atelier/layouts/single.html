@@ -1,0 +1,94 @@
+{{ define "main" }}
+{{- $cfg := .Site.Params.atelier | default dict -}}
+{{- $isPost := in (.Site.Params.mainSections | default (slice "post")) .Type -}}
+{{- $showToc := default (ne $cfg.toc false) .Params.toc -}}
+{{- $showReadingTime := ne $cfg.readingTime false -}}
+{{- $showTax := ne $cfg.showTaxonomies false -}}
+{{- $licenseEnabled := ne $cfg.licenseEnabled false -}}
+{{- $licenseText := default (default "Licensed under CC BY-NC-SA 4.0" $cfg.licenseDefault) .Params.license -}}
+
+<article>
+  <a href="{{ if $isPost }}{{ "/archives/" | relURL }}{{ else }}{{ "/" | relURL }}{{ end }}" class="back-link">
+    <span>← {{ if $isPost }}返回文章列表{{ else }}返回首页{{ end }}</span>
+  </a>
+
+  <header class="article-header">
+    <h1 class="article-title">{{ .Title }}</h1>
+    <div class="article-meta">
+      {{- if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{- end }}
+      {{- if and $isPost $showReadingTime }}
+        <span>约 {{ .ReadingTime }} 分钟阅读</span>
+        <span>{{ .WordCount }} 字</span>
+      {{- end }}
+      {{- if and $isPost $showTax .Params.categories }}
+        <span>
+          {{- range $i, $cat := (.GetTerms "categories") -}}
+            {{- if $i }} · {{ end -}}
+            <a href="{{ $cat.RelPermalink }}">{{ $cat.LinkTitle }}</a>
+          {{- end -}}
+        </span>
+      {{- end }}
+    </div>
+    {{- with .Params.image }}
+      {{- $img := . -}}
+      {{- if not (or (hasPrefix $img "http") (hasPrefix $img "/")) -}}
+        {{- with $.Resources.GetMatch $img -}}
+          <div class="article-cover"><img src="{{ .RelPermalink }}" alt="{{ $.Title }}" /></div>
+        {{- end -}}
+      {{- else -}}
+        <div class="article-cover"><img src="{{ $img }}" alt="{{ $.Title }}" /></div>
+      {{- end -}}
+    {{- end }}
+  </header>
+
+  {{- if and $showToc (ge (len .TableOfContents) 80) }}
+    <details class="atelier-toc" style="margin-top: 1.5rem;">
+      <summary>目录</summary>
+      <nav>{{ .TableOfContents }}</nav>
+    </details>
+  {{- end }}
+
+  <div class="prose" style="margin-top: 2rem;">
+    {{ .Content }}
+  </div>
+
+  {{- if or (and $isPost $showTax .Params.tags) (and $isPost $licenseEnabled (ne .Params.license false)) }}
+    <footer class="article-footer">
+      {{- if and $isPost $showTax .Params.tags }}
+        <div class="article-tags">
+          {{- range (.GetTerms "tags") }}
+            <a href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a>
+          {{- end }}
+        </div>
+      {{- end }}
+      {{- if and $isPost $licenseEnabled (ne .Params.license false) }}
+        <div>{{ $licenseText | markdownify }}</div>
+      {{- end }}
+    </footer>
+  {{- end }}
+
+  {{- if $isPost }}
+    <nav class="post-nav" aria-label="Post navigation">
+      {{- with .PrevInSection }}
+        <a href="{{ .RelPermalink }}" class="post-nav-link">
+          <span class="post-nav-label">← 上一篇</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+      {{- else }}<div></div>{{ end }}
+      {{- with .NextInSection }}
+        <a href="{{ .RelPermalink }}" class="post-nav-link next">
+          <span class="post-nav-label">下一篇 →</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+      {{- else }}<div></div>{{ end }}
+    </nav>
+  {{- end }}
+
+  {{- $commentsEnabled := default (default false .Site.Params.comments.enabled) .Params.comments -}}
+  {{- if and $commentsEnabled .Site.Params.comments.provider (ne .Params.comments false) }}
+    {{ partial "comments.html" . }}
+  {{- end }}
+</article>
+{{ end }}

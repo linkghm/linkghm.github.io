@@ -1,0 +1,97 @@
+{{ define "main" }}
+{{- $cfg := .Site.Params.atelier | default dict -}}
+{{- $mainSections := .Site.Params.mainSections | default (slice "post") -}}
+{{- $allPosts := where .Site.RegularPages "Type" "in" $mainSections -}}
+{{- $limit := int (default 6 $cfg.homePostLimit) -}}
+{{- $posts := first $limit $allPosts -}}
+{{- $dotted := ne $cfg.dottedLeader false -}}
+{{- $showAvatar := ne $cfg.showAvatar false -}}
+{{- $avatar := default "/img/me.jpg" $cfg.avatar -}}
+{{- $showIntro := ne $cfg.showIntro false -}}
+{{- $introText := default "" $cfg.introText -}}
+{{- $email := default "" $cfg.email -}}
+{{- $showWm := ne $cfg.showWatermark false -}}
+{{- $wmText := default "隨筆" $cfg.watermarkText -}}
+{{- $wmSub := default "[suí bǐ]" $cfg.watermarkSub -}}
+
+<section class="home-hero">
+  <div class="byline">
+    {{- if and $showAvatar $avatar }}
+      <img src="{{ $avatar }}" alt="{{ .Site.Title }}" class="byline-avatar" loading="eager" />
+    {{- end }}
+    <header class="byline-meta">
+      <h1 class="byline-name">{{ .Site.Title }}</h1>
+      {{- with .Site.Params.description }}
+        <p class="byline-sub">{{ . }}</p>
+      {{- end }}
+    </header>
+  </div>
+
+  {{- if and $showIntro $introText }}
+    <div class="home-intro">
+      {{- range split $introText "\n\n" }}
+        {{- if trim . " \t\r\n" }}
+          <p>{{ trim . " \t\r\n" | markdownify }}</p>
+        {{- end }}
+      {{- end }}
+    </div>
+  {{- end }}
+
+  <div class="pill-row">
+    {{- if $email }}
+      <button type="button" class="pill-btn" data-copy-email="{{ $email }}" title="点击复制邮箱地址">
+        {{ partial "icon.html" "mail" }}
+        <span class="pill-label">{{ $email }}</span>
+      </button>
+    {{- end }}
+    {{- range .Site.Menus.social }}
+      <a href="{{ .URL }}" class="pill-btn" target="_blank" rel="noopener noreferrer" title="{{ .Name }}">
+        {{ partial "icon.html" (default "link" .Params.icon) }}
+        <span>{{ .Name }}</span>
+      </a>
+    {{- end }}
+    {{- if ne $cfg.navbar.showRss false }}
+      <a href="{{ "/index.xml" | relURL }}" class="pill-btn" target="_blank" rel="noopener" title="RSS 订阅">
+        {{ partial "icon.html" "rss" }}
+        <span>RSS</span>
+      </a>
+    {{- end }}
+  </div>
+</section>
+
+<section class="editorial-section" id="blog">
+  <h2 class="section-heading">Writing</h2>
+
+  {{- if and $showWm $wmText }}
+    <div class="section-watermark" aria-hidden="true">
+      {{- with $wmSub }}<span class="wm-sub">{{ . }}</span>{{ end }}
+      <span class="wm-main">{{ $wmText }}</span>
+    </div>
+  {{- end }}
+
+  <div class="hover-list">
+    <div class="hover-highlight" aria-hidden="true"></div>
+    {{- range $posts }}
+      <a href="{{ .RelPermalink }}" class="post-row hover-item">
+        <span class="post-row-title">{{ .Title }}</span>
+        {{- if and (ne $cfg.showTaxonomies false) .Params.categories }}
+          <span class="post-row-cat">{{ index .Params.categories 0 }}</span>
+        {{- end }}
+        {{- if $dotted }}
+          <span class="post-row-dots" aria-hidden="true"></span>
+        {{- else }}
+          <span class="post-row-spacer" aria-hidden="true"></span>
+        {{- end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}" class="post-row-date">
+          {{ .Date.Format "Jan 2006" }}
+        </time>
+      </a>
+    {{- end }}
+    {{- if gt (len $allPosts) 0 }}
+      <a href="{{ "/archives/" | relURL }}" class="all-posts-link hover-item">
+        <span>全部 {{ len $allPosts }} 篇文章 →</span>
+      </a>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

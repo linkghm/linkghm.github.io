@@ -1,0 +1,46 @@
+{{- $cfg := .Site.Params.atelier | default dict -}}
+{{- $nav := $cfg.navbar | default dict -}}
+{{- $showToggle := ne $cfg.colorSchemeToggle false -}}
+<aside class="site-nav" aria-label="Site navigation">
+  <nav class="site-nav-sticky">
+    <div class="site-nav-inner hover-list">
+      <div class="hover-highlight" aria-hidden="true"></div>
+      <a href="{{ "/" | relURL }}" class="nav-item hover-item" {{ if .IsHome }}aria-current="page"{{ end }} aria-label="首页" title="首页">
+        <span class="nav-icon">{{ partial "icon.html" "home" }}</span>
+        <span class="nav-label">首页</span>
+      </a>
+      {{- if ne $nav.showArchives false }}
+        <a href="{{ "/archives/" | relURL }}" class="nav-item hover-item" {{ if eq .Layout "archives" }}aria-current="page"{{ end }} aria-label="归档" title="归档与搜索">
+          <span class="nav-icon">{{ partial "icon.html" "archives" }}</span>
+          <span class="nav-label">归档</span>
+        </a>
+      {{- end }}
+      {{- if ne $nav.showCategories false }}
+        <a href="{{ "/categories/" | relURL }}" class="nav-item hover-item" {{ if and (eq .Kind "taxonomy") (eq .Data.Plural "categories") }}aria-current="page"{{ end }} aria-label="分类" title="分类">
+          <span class="nav-icon">{{ partial "icon.html" "categories" }}</span>
+          <span class="nav-label">分类</span>
+        </a>
+      {{- end }}
+      {{- if ne $nav.showTags false }}
+        <a href="{{ "/tags/" | relURL }}" class="nav-item hover-item" {{ if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") }}aria-current="page"{{ end }} aria-label="标签" title="标签">
+          <span class="nav-icon">{{ partial "icon.html" "tag" }}</span>
+          <span class="nav-label">标签</span>
+        </a>
+      {{- end }}
+      {{- if ne $nav.showAbout false }}
+        <a href="{{ "/about/" | relURL }}" class="nav-item hover-item" {{ if eq .Slug "about" }}aria-current="page"{{ end }} aria-label="关于" title="关于">
+          <span class="nav-icon">{{ partial "icon.html" "user" }}</span>
+          <span class="nav-label">关于</span>
+        </a>
+      {{- end }}
+      {{- if $showToggle }}
+        <div class="nav-sep" aria-hidden="true"></div>
+        <button type="button" id="atelier-scheme-toggle" class="nav-item hover-item scheme-toggle" aria-label="切换明暗主题" title="切换明暗主题">
+          <span class="nav-icon icon-moon">{{ partial "icon.html" "moon" }}</span>
+          <span class="nav-icon icon-sun">{{ partial "icon.html" "sun" }}</span>
+          <span class="nav-label">主题</span>
+        </button>
+      {{- end }}
+    </div>
+  </nav>
+</aside>

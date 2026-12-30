@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{- $cfg := .Site.Params.atelier | default dict -}}
+{{- $mainSections := .Site.Params.mainSections | default (slice "post") -}}
+{{- $pages := where .Site.RegularPages "Type" "in" $mainSections -}}
+{{- $dotted := ne $cfg.dottedLeader false -}}
+{{- $jsonURL := "" -}}
+{{- with .OutputFormats.Get "JSON" -}}{{- $jsonURL = .RelPermalink -}}{{- end -}}
+
+<header class="page-header">
+  <h1 class="page-title"><ruby>{{ .Title | default "归档" }}<rt> [{{ len $pages }} posts]</rt></ruby></h1>
+  <p class="page-subtitle">按年份整理的全部记录，支持即时搜索标题、分类与标签。</p>
+</header>
+
+<div class="archive-search-box">
+  <input
+    type="search"
+    id="atelier-archive-search"
+    class="archive-search-input"
+    data-json="{{ default "/archives/index.json" $jsonURL }}"
+    placeholder="搜索文章标题、摘要、分类或标签..."
+    autocomplete="off"
+  />
+  <div id="atelier-search-status" class="archive-search-status"></div>
+</div>
+
+<div class="timeline-groups">
+  {{- range ($pages.GroupByDate "2006") }}
+    <section class="year-group">
+      <div class="year-label">{{ .Key }}</div>
+      <div class="year-list hover-list">
+        <div class="hover-highlight" aria-hidden="true"></div>
+        {{- range .Pages }}
+          <a
+            href="{{ .RelPermalink }}"
+            class="post-row hover-item"
+            data-search-row
+            data-permalink="{{ .RelPermalink }}"
+          >
+            <span class="post-row-title">{{ .Title }}</span>
+            {{- if and (ne $cfg.showTaxonomies false) .Params.categories }}
+              <span class="post-row-cat">{{ index .Params.categories 0 }}</span>
+            {{- end }}
+            {{- if $dotted }}
+              <span class="post-row-dots" aria-hidden="true"></span>
+            {{- else }}
+              <span class="post-row-spacer" aria-hidden="true"></span>
+            {{- end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}" class="post-row-date">
+              {{ .Date.Format "01-02" }}
+            </time>
+          </a>
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+</div>
+{{ end }}

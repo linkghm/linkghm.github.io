@@ -1,0 +1,13 @@
+<footer class="atelier-footer">
+  <div>
+    &copy;
+    {{- $since := .Site.Params.footer.since -}}
+    {{- $nowYear := int (now.Format "2006") -}}
+    {{- if and $since (ne (int $since) $nowYear) }} {{ $since }}–{{ end }} {{ $nowYear }} ·
+    <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+    {{- with .Site.Params.footer.customText }} · {{ . | markdownify }}{{ end }}
+  </div>
+  <div>
+    Theme <strong>Atelier</strong> (Design inspired by <a href="https://cai.im/" target="_blank" rel="noopener">Jimmy Cai</a>) · Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+{{- $mainSections := .Site.Params.mainSections | default (slice "post") -}}
+{{- $pages := where .Site.RegularPages "Type" "in" $mainSections -}}
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- $items = $items | append (dict
+    "title" .Title
+    "permalink" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "summary" (.Summary | plainify | truncate 200)
+    "categories" (default slice .Params.categories)
+    "tags" (default slice .Params.tags)
+  ) -}}
+{{- end -}}
+{{- $items | jsonify -}}

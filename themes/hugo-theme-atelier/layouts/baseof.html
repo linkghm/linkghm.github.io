@@ -1,0 +1,34 @@
+{{- $cfg := .Site.Params.atelier | default dict -}}
+{{- $accent := default "neutral" $cfg.accentTheme -}}
+{{- $defaultScheme := default "auto" $cfg.defaultScheme -}}
+{{- $hover := ne $cfg.hoverHighlight false -}}
+{{- $vt := ne $cfg.viewTransitions false -}}
+{{- $lightbox := ne $cfg.lightbox false -}}
+{{- $gallery := ne $cfg.photoGallery false -}}
+{{- $galleryLayout := default "grid" $cfg.galleryLayout -}}
+<!DOCTYPE html>
+<html
+  lang="{{ .Site.LanguageCode | default "zh-cn" }}"
+  data-accent="{{ $accent }}"
+  data-hover="{{ if $hover }}true{{ else }}false{{ end }}"
+  data-vt="{{ if $vt }}true{{ else }}false{{ end }}"
+  data-lightbox="{{ if $lightbox }}true{{ else }}false{{ end }}"
+  data-gallery="{{ if $gallery }}true{{ else }}false{{ end }}"
+  data-gallery-layout="{{ $galleryLayout }}"
+  {{- if ne $defaultScheme "auto" }} data-scheme="{{ $defaultScheme }}"{{ end -}}
+>
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body>
+    <div class="atelier-shell">
+      {{ partial "nav.html" . }}
+      <main class="atelier-main atelier-fade">
+        {{ block "main" . }}{{ end }}
+      </main>
+      {{ partial "footer.html" . }}
+    </div>
+    {{- $js := resources.Get "js/atelier.js" | minify | fingerprint -}}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+  </body>
+</html>

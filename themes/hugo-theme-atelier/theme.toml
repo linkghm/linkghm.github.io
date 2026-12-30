@@ -1,0 +1,10 @@
+name = "Atelier"
+license = "MIT"
+description = "极简书房风格 Hugo 主题 · 独立实现，视觉灵感致敬 Jimmy Cai (cai.im)"
+inspired_by = "https://cai.im/"
+tags = ["blog", "minimal", "clean", "light", "dark", "editorial", "personal"]
+features = ["darkmode", "search", "toc", "view-transitions", "lightbox", "code-copy"]
+min_version = "0.140.0"
+
+[author]
+name = "Hugo Blog Studio"

@@ -1,0 +1,38 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+{{- $desc := .Description | default .Site.Params.description -}}
+{{- with $desc }}<meta name="description" content="{{ . }}" />{{ end }}
+{{- with .Site.Params.favicon }}<link rel="icon" href="{{ . }}" />{{ end }}
+<link rel="canonical" href="{{ .Permalink }}" />
+{{ with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}" />
+{{ end }}
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('atelier_scheme');
+    if (saved === 'dark' || saved === 'light') {
+      document.documentElement.dataset.scheme = saved;
+    }
+  } catch (e) {}
+})();
+</script>
+{{- $css := resources.Get "css/atelier.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" />
+{{- if ne (.Site.Params.atelier.viewTransitions) false }}
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+</style>
+{{- end }}
+{{- if or (.Site.Params.atelier.math) (.Params.math) }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+{{- end }}
+{{- if templates.Exists "_partials/atelier-custom-head.html" }}
+  {{ partial "atelier-custom-head.html" . }}
+{{- end }}

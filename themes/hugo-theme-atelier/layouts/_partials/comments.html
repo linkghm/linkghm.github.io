@@ -1,0 +1,6 @@
+{{- $provider := .Site.Params.comments.provider -}}
+{{- if and $provider (templates.Exists (printf "_partials/comments/%s.html" $provider)) -}}
+<section class="atelier-comments">
+  {{ partial (printf "comments/%s.html" $provider) . }}
+</section>
+{{- end -}}

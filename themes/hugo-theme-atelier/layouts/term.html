@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $cfg := .Site.Params.atelier | default dict -}}
+{{- $dotted := ne $cfg.dottedLeader false -}}
+
+<header class="page-header">
+  <a href="{{ .Parent.RelPermalink }}" class="back-link" style="margin-bottom: 0.25rem;">← 返回{{ .Parent.Title }}</a>
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-subtitle">共 {{ len .Pages }} 篇文章</p>
+</header>
+
+<div class="timeline-groups">
+  {{- range (.Pages.GroupByDate "2006") }}
+    <section class="year-group">
+      <div class="year-label">{{ .Key }}</div>
+      <div class="year-list hover-list">
+        <div class="hover-highlight" aria-hidden="true"></div>
+        {{- range .Pages }}
+          <a href="{{ .RelPermalink }}" class="post-row hover-item">
+            <span class="post-row-title">{{ .Title }}</span>
+            {{- if $dotted }}
+              <span class="post-row-dots" aria-hidden="true"></span>
+            {{- else }}
+              <span class="post-row-spacer" aria-hidden="true"></span>
+            {{- end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}" class="post-row-date">
+              {{ .Date.Format "01-02" }}
+            </time>
+          </a>
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+</div>
+{{ end }}
