@@ -241,12 +241,12 @@ html[data-scheme="dark"] .scheme-toggle .icon-moon { display: none; }
     pointer-events: auto;
   }
 
-  .site-nav-inner {
+  .site-nav .site-nav-inner {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .nav-sep {
+  .site-nav .nav-sep {
     width: auto;
     height: 1px;
     margin: 6px 10px;
@@ -257,19 +257,20 @@ html[data-scheme="dark"] .scheme-toggle .icon-moon { display: none; }
   .site-nav {
     position: fixed;
     left: 50%;
-    bottom: 1rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
+    width: max-content;
     max-width: calc(100vw - 1.5rem);
   }
 
   .site-nav-sticky {
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--line);
     border-radius: var(--radius-pill);
     padding: 4px 6px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -278,13 +279,55 @@ html[data-scheme="dark"] .scheme-toggle .icon-moon { display: none; }
     display: none;
   }
 
-  .nav-item {
-    border-radius: var(--radius-pill);
-    padding: 0.45rem 0.65rem;
+  .site-nav .site-nav-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
   }
 
-  .nav-item .nav-label {
+  .site-nav .nav-sep {
+    width: 1px;
+    height: 18px;
+    margin: 0 4px;
+    flex-shrink: 0;
+  }
+
+  .site-nav .nav-item {
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .site-nav .nav-item[aria-current="page"] {
+    background: var(--wash);
+    color: var(--fg-strong);
+  }
+
+  .site-nav .nav-item .nav-label {
     display: none;
+  }
+}
+
+@media (hover: none) {
+  .hover-highlight {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-py: 2.25rem;
+    --row-gap: 2.5rem;
+  }
+
+  .atelier-shell {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 560px) {
+  .post-nav {
+    grid-template-columns: 1fr;
   }
 }
 
