@@ -5,6 +5,117 @@
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.css"
 />
+<style>
+    /* Adaptive light/dark styling for Gitalk across Atelier & Prism */
+    .gt-container {
+        font-family: inherit;
+        color: var(--fg, var(--text-color-main, #24292e));
+    }
+    .gt-container .gt-meta {
+        border-bottom-color: var(--line, var(--border-color, #e6e6e6));
+        color: var(--fg-muted, var(--text-color-secondary, #6e6e6e));
+    }
+    .gt-container .gt-counts,
+    .gt-container .gt-user,
+    .gt-container .gt-header-controls-tip,
+    .gt-container .gt-comment-date,
+    .gt-container .gt-comment-text,
+    .gt-container .gt-no-init {
+        color: var(--fg-muted, var(--text-color-secondary, #6e6e6e));
+    }
+    .gt-container .gt-user-name,
+    .gt-container .gt-comment-username,
+    .gt-container .gt-link {
+        color: var(--fg-strong, var(--text-color-main, #151515));
+    }
+    .gt-container .gt-link {
+        border-bottom-color: var(--line-strong, var(--border-color-hover, #888));
+    }
+    .gt-container .gt-header-textarea,
+    .gt-container .gt-header-preview {
+        background-color: var(--surface, var(--alt-background, #f6f6f6));
+        color: var(--fg-strong, var(--text-color-main, #151515));
+        border: 1px solid var(--line, var(--border-color, #e1e1e1));
+        border-radius: 10px;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .gt-container .gt-header-textarea:hover,
+    .gt-container .gt-header-textarea:focus {
+        background-color: var(--surface, var(--alt-background, #f6f6f6));
+        border-color: var(--line-strong, var(--border-color-hover, #999));
+        outline: none;
+    }
+    .gt-container .gt-header-textarea::placeholder {
+        color: var(--fg-subtle, var(--text-color-tertiary, #888));
+    }
+    .gt-container .gt-avatar-github {
+        color: var(--fg-muted, var(--text-color-secondary, #6e6e6e));
+    }
+    .gt-container .gt-avatar-github svg,
+    .gt-container .gt-ico-svg svg,
+    .gt-container .gt-svg svg {
+        fill: currentColor !important;
+    }
+    .gt-container .gt-btn-preview {
+        background-color: var(--surface, var(--alt-background, #f6f6f6));
+        color: var(--fg, var(--text-color-main, #262626));
+        border: 1px solid var(--line-strong, var(--border-color, #c8c8c8));
+        border-radius: 8px;
+    }
+    .gt-container .gt-btn-preview:hover {
+        background-color: var(--wash, var(--alt-background, #eaeaea));
+        border-color: var(--fg-muted, var(--border-color-hover, #888));
+    }
+    .gt-container .gt-btn-login,
+    .gt-container .gt-btn-public {
+        border-radius: 8px;
+        background-color: var(--accent, #4b6cb7);
+        border-color: var(--accent, #4b6cb7);
+        color: #fff;
+    }
+    .gt-container .gt-btn-login:hover,
+    .gt-container .gt-btn-public:hover {
+        opacity: 0.9;
+    }
+    .gt-container .gt-popup {
+        background-color: var(--bg, var(--body-background, #fff));
+        border: 1px solid var(--line, var(--border-color, #e1e1e1));
+        border-radius: 10px;
+        color: var(--fg, var(--text-color-main, #262626));
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .gt-container .gt-popup .gt-action.is--active:before {
+        background: var(--accent, #4b6cb7);
+    }
+    .gt-container .gt-comment-content {
+        background-color: var(--surface, var(--alt-background, #f6f6f6));
+        border: 1px solid var(--line, var(--border-color, #e6e6e6));
+        border-radius: 10px;
+    }
+    .gt-container .gt-comment-content:hover {
+        box-shadow: none;
+        border-color: var(--line-strong, var(--border-color-hover, #999));
+    }
+    .gt-container .gt-comment-body {
+        color: var(--fg-body, var(--text-color-main, #333)) !important;
+    }
+    .gt-container .gt-comment-admin .gt-comment-content {
+        background-color: var(--surface, var(--alt-background, #f6f6f6));
+    }
+    .gt-container .gt-error {
+        color: #e5534b;
+    }
+    html[data-scheme="dark"] .gt-container .gt-btn-login,
+    html[data-scheme="dark"] .gt-container .gt-btn-public {
+        color: #161618;
+    }
+    @media (prefers-color-scheme: dark) {
+        html:not([data-scheme="light"]) .gt-container .gt-btn-login,
+        html:not([data-scheme="light"]) .gt-container .gt-btn-public {
+            color: #161618;
+        }
+    }
+</style>
 <script src="https://cdn.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/blueimp-md5@2.18.0/js/md5.min.js"></script>
 <script>
@@ -18,15 +129,15 @@
             return;
         }
         const gitalk = new Gitalk({
-            clientID: {{ .clientID | jsonify }},
-            clientSecret: {{ .clientSecret | jsonify }},
-            repo: {{ .repo | jsonify }},
-            owner: {{ .owner | jsonify }},
-            admin: [{{ .admin | jsonify }}],
+            clientID: {{ .clientID }},
+            clientSecret: {{ .clientSecret }},
+            repo: {{ .repo }},
+            owner: {{ .owner }},
+            admin: [{{ .admin }}],
             distractionFreeMode: false,
             id: md5(location.pathname),
             {{- with .proxy }}
-            proxy: {{ . | jsonify }},
+            proxy: {{ . }},
             {{- end }}
         });
         gitalk.render("gitalk-container");

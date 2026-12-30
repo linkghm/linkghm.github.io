@@ -139,7 +139,7 @@ params:
     showTaxonomies: true
     licenseEnabled: true
     licenseDefault: Licensed under CC BY-NC-SA 4.0
-    math: false
+    math: true
     lightbox: true
     photoGallery: true
     galleryLayout: grid

@@ -1,5 +1,9 @@
+# System excludes (managed by Hugo Blog Studio)
 public/
 resources/
 .hugo_build.lock
 .DS_Store
 studio-config.json
+
+# User excludes (managed in Studio -> Git & Deploy)
+post_archive/
