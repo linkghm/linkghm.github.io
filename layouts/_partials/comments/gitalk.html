@@ -1,0 +1,36 @@
+{{- with .Site.Params.comments.gitalk -}}
+{{- if and .clientID .repo .owner -}}
+<div id="gitalk-container"></div>
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/gitalk@1.7.2/dist/gitalk.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/blueimp-md5@2.18.0/js/md5.min.js"></script>
+<script>
+    (function () {
+        const excludedHosts = ["localhost", "127.0.0.1"];
+        const el = document.getElementById("gitalk-container");
+        if (!el) return;
+        if (excludedHosts.includes(window.location.hostname)) {
+            el.innerHTML =
+                "<p style=\"opacity:0.7;font-size:0.9rem;\">Gitalk 评论在本地预览模式下默认禁用，部署到正式域名后自动启用。</p>";
+            return;
+        }
+        const gitalk = new Gitalk({
+            clientID: {{ .clientID | jsonify }},
+            clientSecret: {{ .clientSecret | jsonify }},
+            repo: {{ .repo | jsonify }},
+            owner: {{ .owner | jsonify }},
+            admin: [{{ .admin | jsonify }}],
+            distractionFreeMode: false,
+            id: md5(location.pathname),
+            {{- with .proxy }}
+            proxy: {{ . | jsonify }},
+            {{- end }}
+        });
+        gitalk.render("gitalk-container");
+    })();
+</script>
+{{- end -}}
+{{- end -}}
