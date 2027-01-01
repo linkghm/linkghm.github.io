@@ -114,6 +114,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -123,6 +124,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 a {
@@ -154,6 +156,11 @@ img {
   flex-direction: column;
   gap: var(--row-gap);
   min-width: 0;
+}
+
+.atelier-main article {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Sticky Left Rail Navigation (Desktop) & Floating Pill Dock (Mobile) */
@@ -1366,4 +1373,20 @@ html[data-lightbox="true"] .prose img {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: rgba(244, 244, 245, 0.72);
+}
+
+/* Studio Custom Image Layouts (single resize/align & multi-image aligned grids) */
+.prose .studio-img-box,
+.prose .studio-img-grid-wrap {
+  max-width: 100%;
+}
+.prose .studio-img-box img,
+.prose .studio-img-grid img {
+  margin: 0;
+}
+@media (max-width: 520px) {
+  .prose .studio-img-grid-wrap[data-cols="3"] .studio-img-grid,
+  .prose .studio-img-grid-wrap[data-cols="4"] .studio-img-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }

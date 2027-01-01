@@ -98,7 +98,14 @@
         const tag = node.tagName.toLowerCase();
         if (tag === 'img') return true;
         if (!['p', 'div', 'figure'].includes(tag)) return false;
-        if (node.classList.contains('atelier-gallery') || node.classList.contains('atelier-gallery-filmstrip-wrap')) {
+        if (
+          node.hasAttribute('data-studio-layout') ||
+          node.classList.contains('studio-img-box') ||
+          node.classList.contains('studio-img-grid-wrap') ||
+          node.classList.contains('studio-img-grid') ||
+          node.classList.contains('atelier-gallery') ||
+          node.classList.contains('atelier-gallery-filmstrip-wrap')
+        ) {
           return false;
         }
         const imgs = node.querySelectorAll('img');
